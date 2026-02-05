@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats Lane Detection - Datasets</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .dataset-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .metric-name {
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .chart-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        canvas {
+            max-height: 400px;
+        }
+
+        .performance-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .performance-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: width 1s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card {
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Résultats de Performance - Détection de Voies</h1>
+
+        <div class="stats-grid">
+            <!-- TuSimple Card -->
+            <div class="stat-card">
+                <div class="dataset-name">🛣️ TuSimple</div>
+                <div class="metric">
+                    <span class="metric-name">F1 Score</span>
+                    <span class="metric-value">96.22%</span>
+                </div>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 96.22%;">96.22%</div>
+                </div>
+                
+                <div class="metric" style="margin-top: 20px;">
+                    <span class="metric-name">Accuracy</span>
+                    <span class="metric-value">95.56%</span>
+                </div>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 95.56%;">95.56%</div>
+                </div>
+                
+                <div class="highlight">✨ Excellente performance globale</div>
+            </div>
+
+            <!-- CurveLanes Card -->
+            <div class="stat-card">
+                <div class="dataset-name">🌀 CurveLanes</div>
+                <div class="metric">
+                    <span class="metric-name">F1 Score</span>
+                    <span class="metric-value">81.34%</span>
+                </div>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 81.34%;">81.34%</div>
+                </div>
+                
+                <div class="highlight">🏆 Surpasse CurveLane-S</div>
+            </div>
+
+            <!-- LLAMAS Card -->
+            <div class="stat-card">
+                <div class="dataset-name">🦙 LLAMAS</div>
+                <div class="metric">
+                    <span class="metric-name">F1 Score</span>
+                    <span class="metric-value">Compétitif</span>
+                </div>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 85%;">~LaneATT</div>
+                </div>
+                
+                <div class="highlight">⚖️ Performance égale à LaneATT</div>
+            </div>
+        </div>
+
+        <!-- Comparison Chart -->
+        <div class="chart-container">
+            <div class="chart-title">Comparaison F1 Score par Dataset</div>
+            <canvas id="comparisonChart"></canvas>
+        </div>
+
+        <!-- Radar Chart -->
+        <div class="chart-container">
+            <div class="chart-title">Vue d'ensemble des performances</div>
+            <canvas id="radarChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Comparison Bar Chart
+        const ctx1 = document.getElementById('comparisonChart').getContext('2d');
+        const comparisonChart = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['TuSimple', 'CurveLanes', 'LLAMAS'],
+                datasets: [{
+                    label: 'F1 Score (%)',
+                    data: [96.22, 81.34, 85],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(102, 126, 234, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(118, 75, 162, 1)',
+                        'rgba(102, 126, 234, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: {
+                            size: 16
+                        },
+                        bodyFont: {
+                            size: 14
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            },
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Radar Chart
+        const ctx2 = document.getElementById('radarChart').getContext('2d');
+        const radarChart = new Chart(ctx2, {
+            type: 'radar',
+            data: {
+                labels: ['TuSimple F1', 'TuSimple Acc', 'CurveLanes F1', 'LLAMAS F1'],
+                datasets: [{
+                    label: 'Performance (%)',
+                    data: [96.22, 95.56, 81.34, 85],
+                    fill: true,
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(102, 126, 234, 1)',
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            callback: function(value) {
+                                return value + '%';
+                            },
+                            font: {
+                                size: 11
+                            }
+                        },
+                        pointLabels: {
+                            font: {
+                                size: 13,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
